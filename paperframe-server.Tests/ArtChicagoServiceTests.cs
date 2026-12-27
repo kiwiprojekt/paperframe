@@ -18,7 +18,7 @@ public class ArtChicagoServiceTests
     [Fact]
     public async Task TestRealDownload()
     {
-        var url = "https://www.artic.edu/iiif/2/91c51644-871f-cda9-82bb-94f4973ae339/full/!843,843/0/default.jpg";
+        var url = "https://www.artic.edu/iiif/2/91c51644-871f-cda9-82bb-94f4973ae339/full/843,/0/default.jpg";
         
         try
         {
@@ -88,7 +88,7 @@ public class ArtChicagoServiceTests
         searchUrl.Should().Contain("q=cats");
 
         var imageUrl = calls[1].Request.Url.ToString();
-        imageUrl.Should().Be("https://www.artic.edu/iiif/2/cat-image-uuid/full/!843,843/0/default.jpg");
+        imageUrl.Should().Be("https://www.artic.edu/iiif/2/cat-image-uuid/full/843,/0/default.jpg");
     }
 
     [Fact]
@@ -133,7 +133,7 @@ public class ArtChicagoServiceTests
         calls.Should().HaveCountGreaterThanOrEqualTo(2);
         
         var imageUrl = calls[1].Request.Url.ToString();
-        imageUrl.Should().Be("https://www.artic.edu/iiif/2/portrait-uuid/full/!843,843/0/default.jpg");
+        imageUrl.Should().Be("https://www.artic.edu/iiif/2/portrait-uuid/full/843,/0/default.jpg");
     }
 
     private static byte[] CreateImageBytes(uint width, uint height)

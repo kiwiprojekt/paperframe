@@ -89,7 +89,7 @@ public class ArtChicagoService : IArtChicagoService
                         
                         var downloadTasks = candidates.Select(async artwork =>
                         {
-                            var iiifUrl = $"https://www.artic.edu/iiif/2/{artwork.ImageId}/full/!843,843/0/default.jpg";
+                            var iiifUrl = $"https://www.artic.edu/iiif/2/{artwork.ImageId}/full/843,/0/default.jpg";
                             try
                             {
                                 byte[] bytes = await iiifUrl
