@@ -59,7 +59,7 @@ $FBINK -q ""{dayOfWeek}"" -t regular=$FONT,size={dayOfWeekFontSize},top={dayOfWe
         var positionTop = (int)(598*m);
 
         var groupedEvents = events
-            .GroupBy(e => TimeZoneInfo.ConvertTimeFromUtc(e.UtcDate, timeZone).Date.DayOfYear - date.DayOfYear)
+            .GroupBy(e => (TimeZoneInfo.ConvertTimeFromUtc(e.UtcDate, timeZone).Date - date.Date).Days)
             .OrderBy(g => g.Key);
         
         foreach (var group in groupedEvents)
